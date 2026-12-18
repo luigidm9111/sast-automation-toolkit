@@ -1,0 +1,136 @@
+{
+ "totalCount": 8,
+ "results": [
+  {
+   "type": "sast",
+   "id": "r1",
+   "similarityId": "s1",
+   "status": "NEW",
+   "state": "TO_VERIFY",
+   "severity": "HIGH",
+   "data": {
+    "queryName": "SQL_Injection",
+    "languageName": "Java",
+    "nodes": [
+     {
+      "fileName": "/src/orders/Repo.java",
+      "line": 42
+     }
+    ]
+   }
+  },
+  {
+   "type": "sast",
+   "id": "r2",
+   "similarityId": "s1",
+   "status": "RECURRENT",
+   "state": "TO_VERIFY",
+   "severity": "HIGH",
+   "data": {
+    "queryName": "SQL_Injection",
+    "languageName": "Java",
+    "nodes": [
+     {
+      "fileName": "/src/orders/Repo.java",
+      "line": 42
+     }
+    ]
+   }
+  },
+  {
+   "type": "sast",
+   "id": "r3",
+   "similarityId": "s2",
+   "status": "RECURRENT",
+   "state": "CONFIRMED",
+   "severity": "CRITICAL",
+   "data": {
+    "queryName": "Command_Injection",
+    "languageName": "Java",
+    "nodes": [
+     {
+      "fileName": "/src/util/Exec.java",
+      "line": 17
+     }
+    ]
+   }
+  },
+  {
+   "type": "sast",
+   "id": "r4",
+   "similarityId": "s3",
+   "status": "NEW",
+   "state": "TO_VERIFY",
+   "severity": "MEDIUM",
+   "data": {
+    "queryName": "Reflected_XSS",
+    "languageName": "JavaScript",
+    "nodes": [
+     {
+      "fileName": "/web/app.js",
+      "line": 88
+     }
+    ]
+   }
+  },
+  {
+   "type": "sast",
+   "id": "r5",
+   "similarityId": "s4",
+   "status": "RECURRENT",
+   "state": "NOT_EXPLOITABLE",
+   "severity": "HIGH",
+   "data": {
+    "queryName": "Hardcoded_Password",
+    "languageName": "Java",
+    "nodes": [
+     {
+      "fileName": "/src/test/Fixture.java",
+      "line": 5
+     }
+    ]
+   }
+  },
+  {
+   "type": "sast",
+   "id": "r6",
+   "similarityId": "s5",
+   "status": "RECURRENT",
+   "state": "TO_VERIFY",
+   "severity": "LOW",
+   "data": {
+    "queryName": "Log_Forging",
+    "languageName": "Java",
+    "nodes": [
+     {
+      "fileName": "/src/orders/Repo.java",
+      "line": 97
+     }
+    ]
+   }
+  },
+  {
+   "type": "sast",
+   "id": "r7",
+   "similarityId": "s6",
+   "status": "RECURRENT",
+   "state": "PROPOSED_NOT_EXPLOITABLE",
+   "severity": "MEDIUM",
+   "data": {
+    "queryName": "Reflected_XSS",
+    "languageName": "JavaScript",
+    "nodes": [
+     {
+      "fileName": "/web/app.js",
+      "line": 120
+     }
+    ]
+   }
+  },
+  {
+   "type": "sca",
+   "id": "r8",
+   "severity": "HIGH"
+  }
+ ]
+}
