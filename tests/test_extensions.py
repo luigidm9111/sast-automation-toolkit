@@ -231,7 +231,8 @@ class ExtendedCliTests(unittest.TestCase):
         self.assertIn("DISABLED_USER_WITH_ACCESS", out)
 
         code, out, _ = self.run_cli(
-            "compliance", "check", "--gitlab-fixture", str(GL_FIXTURE), "--cx-fixture", str(CX_FIXTURE), "--remediate"
+            "compliance", "check", "--gitlab-fixture", str(GL_FIXTURE), "--cx-fixture", str(CX_FIXTURE),
+            "--reference-date", "2026-12-20T12:00:00Z", "--remediate"
         )
         self.assertEqual(code, 1)
         self.assertIn("checkout-web", out)
@@ -285,6 +286,36 @@ class ExtendedCliTests(unittest.TestCase):
         rem_idem = pipeline_compliance.plan_remediation(DryRunGitLabAdapter(fixture=gl_fx), rep, dry_run=False)
         self.assertEqual(rem_idem["actions"][0]["mode"], "noop-open-mr")
         self.assertEqual(rem_idem["actions"][0]["mr_iid"], 42)
+
+    def test_compliance_check_reference_date_flag(self):
+        # Pinned before 2027-01-02 expiry: fintech/payments-api stays COMPLIANT
+        code, out, _ = self.run_cli(
+            "compliance", "check", "--gitlab-fixture", str(GL_FIXTURE), "--cx-fixture", str(CX_FIXTURE),
+            "--reference-date", "2026-12-20T12:00:00Z", "--format", "json",
+        )
+        self.assertEqual(code, 1)
+        data = json.loads(out)["compliance"]
+        by_name = {p["project"]: p for p in data["projects"]}
+        self.assertTrue(by_name["fintech/payments-api"]["compliant"])
+
+        # After 2027-01-02 via --now alias: fintech/payments-api becomes stale / NON_COMPLIANT
+        code, out, _ = self.run_cli(
+            "compliance", "check", "--gitlab-fixture", str(GL_FIXTURE), "--cx-fixture", str(CX_FIXTURE),
+            "--now", "2027-01-10T12:00:00Z", "--format", "json",
+        )
+        self.assertEqual(code, 1)
+        data_late = json.loads(out)["compliance"]
+        by_name_late = {p["project"]: p for p in data_late["projects"]}
+        self.assertFalse(by_name_late["fintech/payments-api"]["compliant"])
+        self.assertTrue(any(r.startswith("stale_scan_") for r in by_name_late["fintech/payments-api"]["reasons"]))
+
+        # Invalid ISO string fails cleanly with exit code 2
+        code, _, err = self.run_cli(
+            "compliance", "check", "--gitlab-fixture", str(GL_FIXTURE), "--cx-fixture", str(CX_FIXTURE),
+            "--reference-date", "not-a-date",
+        )
+        self.assertEqual(code, 2)
+        self.assertIn("invalid --reference-date", err)
 
 
 if __name__ == "__main__":

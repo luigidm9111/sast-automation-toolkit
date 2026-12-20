@@ -75,6 +75,7 @@ def build_parser():
     cc.add_argument("--max-age-days", type=int, default=14)
     cc.add_argument("--max-critical", type=int, default=0)
     cc.add_argument("--max-high", type=int, default=0)
+    cc.add_argument("--reference-date", "--now", dest="reference_date", help="ISO date/datetime reference for scan recency (default: current UTC time)")
     cc.add_argument("--remediate", action="store_true", help="plan (or apply with --apply) CI MR for non-compliant projects")
     cc.add_argument("--apply", action="store_true", help="execute remediation MRs (dry-run by default)")
     cc.add_argument("--format", choices=["md", "json"], default="md")
@@ -209,9 +210,14 @@ def main(argv=None):
             if a.comp_cmd == "check":
                 gl, gl_dry = _gl_adapter(a.gitlab_fixture, apply=bool(a.apply))
                 cx, _ = _cx_adapter(a.cx_fixture, apply=bool(a.apply))
+                ref_now = None
+                if a.reference_date:
+                    ref_now = pipeline_compliance._parse_iso(a.reference_date)
+                    if ref_now is None:
+                        raise ValueError(f"invalid --reference-date value: {a.reference_date!r} (expected ISO date/datetime)")
                 rep = pipeline_compliance.check_all_compliance(
                     gl, cx, search=a.search, max_age_days=a.max_age_days,
-                    max_critical=a.max_critical, max_high=a.max_high,
+                    max_critical=a.max_critical, max_high=a.max_high, now=ref_now,
                 )
                 rem = None
                 if a.remediate:

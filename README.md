@@ -1,6 +1,6 @@
 # sast-automation-toolkit
 
-![python](https://img.shields.io/badge/python-3.9%2B-blue) ![deps](https://img.shields.io/badge/core-stdlib%20only-green) ![tests](https://img.shields.io/badge/tests-30%20passing-brightgreen) ![license](https://img.shields.io/badge/license-MIT-lightgrey)
+![python](https://img.shields.io/badge/python-3.9%2B-blue) ![deps](https://img.shields.io/badge/core-stdlib%20only-green) ![tests](https://img.shields.io/badge/tests-31%20passing-brightgreen) ![license](https://img.shields.io/badge/license-MIT-lightgrey)
 
 **Lingua / Language:** [Italiano](#italiano) · [English](#english)
 
@@ -55,7 +55,7 @@ Flusso modulare:
 Core in sola libreria standard Python (`>= 3.9`, nessun virtualenv richiesto). `PyYAML` e' opzionale e usato solo per leggere file di policy RBAC `.yaml`/`.yml` e fare il parsing strutturato di `.gitlab-ci.yml` (le policy JSON funzionano con la sola stdlib).
 
 ```bash
-git clone <url-del-repo> sast-automation-toolkit && cd sast-automation-toolkit
+git clone https://github.com/luigidm9111/sast-automation-toolkit sast-automation-toolkit && cd sast-automation-toolkit
 export PYTHONPATH=src
 ```
 
@@ -101,6 +101,7 @@ python3 -m sast_toolkit rbac apply \
 python3 -m sast_toolkit compliance check \
   --gitlab-fixture examples/gitlab_compliance_fixture.json \
   --cx-fixture examples/cx_compliance_fixture.json \
+  --reference-date 2026-12-20T12:00:00Z \
   --max-age-days 14 --max-critical 0 --max-high 0 --remediate
 
 # Avvio manuale scan Checkmarx e/o pipeline GitLab (dry-run di default; --apply per eseguire)
@@ -206,7 +207,7 @@ Report custom CLI con filtri e confronto trend vs baseline:
 
 ![report-custom-cli](docs/img/03-report-custom-cli.png)
 
-Suite di unit test (`30/30` passanti):
+Suite di unit test (`31/31` passanti; screenshot storico pre-flag `--reference-date` mostra `30/30`):
 
 ![tests](docs/img/05-tests.png)
 
@@ -222,7 +223,7 @@ Suite di unit test (`30/30` passanti):
 - **Idempotenza**: `ensure_project` esegue lookup prima di creare; `rbac plan/apply` calcola il diff saltando le assegnazioni gia' allineate (`noop`); la remediation GitLab verifica eventuali Merge Request gia' aperte sul branch `chore/add-checkmarx-sast-ci`.
 - **Audit RBAC**: rileva drift di ruolo (`ROLE_DRIFT`), assegnazioni mancanti o non gestite (`MISSING_ASSIGNMENT`, `UNMANAGED_ASSIGNMENT`), utenti disabilitati con accesso attivo (`DISABLED_USER_WITH_ACCESS`), privilegi elevati a livello tenant (`TENANT_WIDE_PRIVILEGE`) e assegnazioni dirette a utenti (`DIRECT_USER_ASSIGNMENT`).
 - **Gestione credenziali e token**: API key e token sono letti esclusivamente da variabili d'ambiente e mai stampati nei log; su HTTP 401 l'adapter Checkmarx tenta la riautenticazione automatica una volta. Il layer AI e' disattivato di default e riceve solo conteggi aggregati e nomi query.
-- **Verifica**: tutti i test unitari e gli esempi usano trasporti HTTP simulati e fixture sintetiche, senza connessioni a tenant o istanze reali.
+- **Verifica**: **non testato end-to-end su istanze live Checkmarx One o GitLab**; test ed esempi usano trasporti HTTP simulati e fixture sintetiche. `compliance check` supporta `--reference-date` (alias `--now`, ISO; default: `datetime.now(timezone.utc)`) per mantenere riproducibile `fintech/payments-api` dopo la scadenza `2027-01-02`.
 
 ## Struttura repo
 ```text
@@ -240,7 +241,7 @@ docs/
 tests/
   test_all.py             test_extensions.py
 ```
-Esecuzione test: `/usr/bin/python3 -I -m unittest -v`
+Esecuzione test: `/usr/bin/python3 -I -m unittest discover -v`
 
 ## Documentazione pubblica
 Il toolkit si basa esclusivamente sulle API REST pubbliche documentate dai rispettivi vendor:
@@ -316,7 +317,7 @@ Module responsibilities:
 Python standard library only (`>= 3.9`, no virtualenv required) for core and JSON workflows. `PyYAML` is optional for reading `.yaml`/`.yml` RBAC policies and structured parsing of `.gitlab-ci.yml` (JSON policies work with stdlib alone).
 
 ```bash
-git clone <repo-url> sast-automation-toolkit && cd sast-automation-toolkit
+git clone https://github.com/luigidm9111/sast-automation-toolkit sast-automation-toolkit && cd sast-automation-toolkit
 export PYTHONPATH=src
 ```
 
@@ -362,6 +363,7 @@ python3 -m sast_toolkit rbac apply \
 python3 -m sast_toolkit compliance check \
   --gitlab-fixture examples/gitlab_compliance_fixture.json \
   --cx-fixture examples/cx_compliance_fixture.json \
+  --reference-date 2026-12-20T12:00:00Z \
   --max-age-days 14 --max-critical 0 --max-high 0 --remediate
 
 # Manually trigger Checkmarx scan and/or GitLab pipeline (dry-run by default; --apply to execute)
@@ -416,7 +418,7 @@ Rendered HTML custom report on synthetic data:
 - `docs/img/01-rbac-plan-audit.png` — RBAC `plan` and `audit`
 - `docs/img/02-compliance-check.png` — GitLab `compliance check --remediate` and `trigger-scan`
 - `docs/img/03-report-custom-cli.png` — Custom filtered report with baseline trend (CLI Markdown)
-- `docs/img/05-tests.png` — Unit test suite (`30/30` passing)
+- `docs/img/05-tests.png` — Unit test suite (`30/30` historical capture; current suite is `31/31` passing with `--reference-date` test)
 
 ![rbac-plan-audit](docs/img/01-rbac-plan-audit.png)
 
@@ -438,13 +440,13 @@ Rendered HTML custom report on synthetic data:
 - **Idempotency**: `ensure_project` looks up before creating; `rbac plan/apply` diffs and skips `noop` entries; remediation checks for existing open MRs on `chore/add-checkmarx-sast-ci`.
 - **RBAC audit**: flags `ROLE_DRIFT`, `MISSING_ASSIGNMENT`, `UNMANAGED_ASSIGNMENT`, `DISABLED_USER_WITH_ACCESS`, `TENANT_WIDE_PRIVILEGE`, and `DIRECT_USER_ASSIGNMENT`.
 - **Credential hygiene**: API keys and tokens come solely from environment variables and are never logged; Checkmarx 401 responses trigger one automatic re-authentication attempt; optional AI stays off unless `--ai` is passed and only sees aggregate counts.
-- **Verification**: all unit tests and examples run against synthetic fixtures and mocked HTTP transports, never live vendor tenants.
+- **Verification**: **not tested end-to-end against live Checkmarx One or GitLab instances**; tests and examples use synthetic fixtures and mocked HTTP transports. `compliance check` supports `--reference-date` (alias `--now`, ISO date/datetime; default `datetime.now(timezone.utc)`) so `fintech/payments-api` stays reproducible past the `2027-01-02` recency window.
 
 ## Repo layout
-See the directory tree in the Italian section. Run tests with `/usr/bin/python3 -I -m unittest -v`.
+See the directory tree in the Italian section. Run tests with `/usr/bin/python3 -I -m unittest discover -v`.
 
 ## Public documentation
-Built strictly from public Checkmarx One and GitLab REST API v4 documentation (all verified URLs listed in the Italian section above).
+Built strictly from public Checkmarx One and GitLab REST API v4 documentation (documented API endpoints listed in the Italian section above).
 
 ## Contact
 For more information: **luigidm91@gmail.com**
