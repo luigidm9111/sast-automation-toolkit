@@ -173,7 +173,26 @@ In JSON usa le stesse chiavi (`tenant`, `groups`, `roles`, `assignments`).
 ```
 
 ## Screenshot
-Tutti gli screenshot seguenti mostrano output reali dei comandi eseguiti su dati e fixture sintetiche e il risultato reale della suite di test unitari (non su istanze Checkmarx/GitLab reali).
+Le prime schermate mostrano **anteprime UI chat in stile Copilot** alimentate dall'output reale del motore su fixture sintetiche (nessuna istanza Checkmarx/GitLab reale interrogata; il core resta CLI/libreria):
+
+### Interfaccia chat AI (anteprima UX su output reali)
+
+Compliance pipeline GitLab, remediation MR in dry-run e scan manuale (`compliance check --remediate`, `compliance trigger-scan`):
+
+![ai-chat-compliance](docs/img/01-ai-chat-compliance.png)
+
+Drift RBAC, security audit e riepilogo trend CRITICAL/HIGH rispetto alla baseline (`rbac plan`, `rbac audit`, `report`):
+
+![ai-chat-rbac-report](docs/img/02-ai-chat-rbac-report.png)
+
+Report HTML custom renderizzato in Chrome headless su dati sintetici:
+
+![report-html-rendered](docs/img/04-report-html-rendered.png)
+
+### Output CLI e suite test (dettaglio tecnico secondario)
+
+<details>
+<summary>Espandi screenshot terminale CLI e test unitari</summary>
 
 RBAC `plan` e `audit`:
 
@@ -187,13 +206,11 @@ Report custom CLI con filtri e confronto trend vs baseline:
 
 ![report-custom-cli](docs/img/03-report-custom-cli.png)
 
-Report HTML custom renderizzato in Chrome headless su dati sintetici:
-
-![report-html-rendered](docs/img/04-report-html-rendered.png)
-
 Suite di unit test (`30/30` passanti):
 
 ![tests](docs/img/05-tests.png)
+
+</details>
 
 ## Come estendere
 - **Nuovo servizio SAST**: implementare la classe base `SastAdapter` in `src/sast_toolkit/adapter.py` (`authenticate`, `resolve_groups`, `ensure_project`, `start_scan`, `scan_status`, `get_results`, `export_report`) e passarla a `run_scan` (`pipeline.py`). Triage, quality gate e reportistica sono indipendenti dal vendor.
@@ -245,7 +262,7 @@ Il toolkit si basa esclusivamente sulle API REST pubbliche documentate dai rispe
   - Repository Files API: https://docs.gitlab.com/api/repository_files/
 
 ## Contatti
-Per maggiori informazioni scrivere via mail.
+Per maggiori informazioni: **luigidm91@gmail.com**
 
 ## Licenza
 MIT (vedi `LICENSE`). Progetto personale di portfolio scritto da zero sulla base della documentazione pubblica. Non affiliato ne' approvato da Checkmarx, GitLab o altri vendor citati.
@@ -375,16 +392,41 @@ python3 -m sast_toolkit run --project demo --repo <git-url> --branch main --appl
 RBAC policies (`examples/rbac_policy.yaml` or JSON equivalent) declare `tenant`, `groups`, `roles`, and `assignments` (`entity_type`: `user|group|client`, `entity_name`, `resource_type`: `tenant|application|project`, `resource_name`, `roles`). See the Italian section above for the YAML policy and SAST results JSON examples.
 
 ## Screenshots
-All screenshots below capture real CLI executions against synthetic fixtures, the rendered HTML report on synthetic data, and the unit test suite output (no live Checkmarx or GitLab instances were targeted):
+The lead previews below show **Copilot-style natural-language AI chat UI mockups** populated with real engine outputs executed against synthetic fixtures (no live Checkmarx or GitLab instances were targeted; the core remains CLI/library-first):
+
+### AI chat interface (UX preview with real engine output)
+
+GitLab pipeline compliance, dry-run remediation MR plan, and manual scan trigger (`compliance check --remediate`, `compliance trigger-scan`):
+
+![ai-chat-compliance](docs/img/01-ai-chat-compliance.png)
+
+RBAC drift, security audit, and CRITICAL/HIGH trend summary vs baseline (`rbac plan`, `rbac audit`, `report`):
+
+![ai-chat-rbac-report](docs/img/02-ai-chat-rbac-report.png)
+
+Rendered HTML custom report on synthetic data:
+
+![report-html-rendered](docs/img/04-report-html-rendered.png)
+
+### Technical CLI & test outputs (secondary details)
+
+<details>
+<summary>Expand raw CLI terminal and unit test screenshots</summary>
+
 - `docs/img/01-rbac-plan-audit.png` — RBAC `plan` and `audit`
 - `docs/img/02-compliance-check.png` — GitLab `compliance check --remediate` and `trigger-scan`
 - `docs/img/03-report-custom-cli.png` — Custom filtered report with baseline trend (CLI Markdown)
-- `docs/img/04-report-html-rendered.png` — Rendered HTML custom report
 - `docs/img/05-tests.png` — Unit test suite (`30/30` passing)
 
 ![rbac-plan-audit](docs/img/01-rbac-plan-audit.png)
 
-![report-html-rendered](docs/img/04-report-html-rendered.png)
+![compliance-check](docs/img/02-compliance-check.png)
+
+![report-custom-cli](docs/img/03-report-custom-cli.png)
+
+![tests](docs/img/05-tests.png)
+
+</details>
 
 ## Extending
 - **New SAST backend**: subclass `SastAdapter` in `src/sast_toolkit/adapter.py` (`authenticate`, `resolve_groups`, `ensure_project`, `start_scan`, `scan_status`, `get_results`, `export_report`) and pass it to `run_scan` (`pipeline.py`). Triage, gates, and reporting remain vendor-independent.
@@ -405,7 +447,7 @@ See the directory tree in the Italian section. Run tests with `/usr/bin/python3 
 Built strictly from public Checkmarx One and GitLab REST API v4 documentation (all verified URLs listed in the Italian section above).
 
 ## Contact
-For more information, write via email.
+For more information: **luigidm91@gmail.com**
 
 ## License
 MIT (see `LICENSE`). Personal portfolio project written from scratch from public documentation. Not affiliated with or endorsed by Checkmarx, GitLab, or any vendor mentioned.
