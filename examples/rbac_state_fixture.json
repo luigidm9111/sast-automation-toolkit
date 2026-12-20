@@ -1,0 +1,39 @@
+{
+  "users": [
+    {"id": "u1", "username": "alice.sec", "email": "alice@example.invalid", "enabled": true, "roles": ["ast-admin", "ast-scanner"]},
+    {"id": "u2", "username": "former.dev", "email": "former@example.invalid", "enabled": false, "roles": ["ast-viewer"]}
+  ],
+  "groups": [
+    {"id": "g1", "name": "/appsec-team", "briefName": "appsec-team"},
+    {"id": "g2", "name": "/dev-payments", "briefName": "dev-payments"}
+  ],
+  "clients": [
+    {"id": "c1", "clientId": "ci-runner-bot", "enabled": true}
+  ],
+  "applications": [
+    {"id": "app-1", "name": "core-banking"}
+  ],
+  "projects": [
+    {"id": "proj-1", "name": "payments-api"}
+  ],
+  "assignments": [
+    {
+      "entityID": "g1",
+      "entityType": "group",
+      "entityName": "appsec-team",
+      "resourceID": "app-1",
+      "resourceType": "application",
+      "resourceName": "core-banking",
+      "entityRoles": [{"id": "r1", "name": "ast-viewer"}]
+    },
+    {
+      "entityID": "u2",
+      "entityType": "user",
+      "entityName": "former.dev",
+      "resourceID": "proj-1",
+      "resourceType": "project",
+      "resourceName": "payments-api",
+      "entityRoles": [{"id": "r2", "name": "ast-viewer"}]
+    }
+  ]
+}

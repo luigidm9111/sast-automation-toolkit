@@ -1,0 +1,20 @@
+{
+  "projects": [
+    {"id": "cx-101", "name": "fintech/payments-api"},
+    {"id": "cx-103", "name": "fintech/legacy-ledger"}
+  ],
+  "scans": [
+    {"id": "scan-101", "projectId": "cx-101", "status": "Completed", "createdAt": "2026-12-19T09:00:00Z"},
+    {"id": "scan-103", "projectId": "cx-103", "status": "Completed", "createdAt": "2026-11-01T08:00:00Z"}
+  ],
+  "results_by_scan": {
+    "scan-101": [
+      {"type": "sast", "id": "ok1", "similarityId": "ok1", "severity": "LOW", "state": "TO_VERIFY", "status": "RECURRENT",
+       "data": {"queryName": "Log_Forging", "languageName": "Java", "nodes": [{"fileName": "/src/App.java", "line": 12}]}}
+    ],
+    "scan-103": [
+      {"type": "sast", "id": "bad1", "similarityId": "bad1", "severity": "CRITICAL", "state": "CONFIRMED", "status": "NEW",
+       "data": {"queryName": "SQL_Injection", "languageName": "Java", "nodes": [{"fileName": "/src/Ledger.java", "line": 88}]}}
+    ]
+  }
+}

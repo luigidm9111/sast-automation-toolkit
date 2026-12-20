@@ -1,0 +1,28 @@
+tenant: demo-tenant
+groups:
+  - appsec-team
+  - dev-payments
+roles:
+  - ast-admin
+  - ast-scanner
+  - ast-viewer
+assignments:
+  - entity_type: group
+    entity_name: appsec-team
+    resource_type: application
+    resource_name: core-banking
+    roles:
+      - ast-scanner
+      - ast-viewer
+  - entity_type: group
+    entity_name: dev-payments
+    resource_type: project
+    resource_name: payments-api
+    roles:
+      - ast-scanner
+  - entity_type: client
+    entity_name: ci-runner-bot
+    resource_type: project
+    resource_name: payments-api
+    roles:
+      - ast-scanner

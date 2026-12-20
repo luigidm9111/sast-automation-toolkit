@@ -1,0 +1,44 @@
+{
+  "totalCount": 5,
+  "results": [
+    {
+      "type": "sast",
+      "id": "b1",
+      "similarityId": "s1",
+      "status": "NEW",
+      "state": "TO_VERIFY",
+      "severity": "HIGH",
+      "data": {
+        "queryName": "SQL_Injection",
+        "languageName": "Java",
+        "nodes": [{"fileName": "/src/orders/Repo.java", "line": 42}]
+      }
+    },
+    {
+      "type": "sast",
+      "id": "b2",
+      "similarityId": "s2",
+      "status": "NEW",
+      "state": "CONFIRMED",
+      "severity": "CRITICAL",
+      "data": {
+        "queryName": "Command_Injection",
+        "languageName": "Java",
+        "nodes": [{"fileName": "/src/util/Exec.java", "line": 17}]
+      }
+    },
+    {
+      "type": "sast",
+      "id": "b3",
+      "similarityId": "s9",
+      "status": "RECURRENT",
+      "state": "TO_VERIFY",
+      "severity": "HIGH",
+      "data": {
+        "queryName": "Path_Traversal",
+        "languageName": "Java",
+        "nodes": [{"fileName": "/src/files/Download.java", "line": 31}]
+      }
+    }
+  ]
+}

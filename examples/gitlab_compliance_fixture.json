@@ -1,0 +1,46 @@
+{
+  "projects": [
+    {
+      "id": 101,
+      "name": "payments-api",
+      "path_with_namespace": "fintech/payments-api",
+      "default_branch": "main",
+      "http_url_to_repo": "https://gitlab.example.invalid/fintech/payments-api.git"
+    },
+    {
+      "id": 102,
+      "name": "checkout-web",
+      "path_with_namespace": "fintech/checkout-web",
+      "default_branch": "main",
+      "http_url_to_repo": "https://gitlab.example.invalid/fintech/checkout-web.git"
+    },
+    {
+      "id": 103,
+      "name": "legacy-ledger",
+      "path_with_namespace": "fintech/legacy-ledger",
+      "default_branch": "master",
+      "http_url_to_repo": "https://gitlab.example.invalid/fintech/legacy-ledger.git"
+    }
+  ],
+  "files": {
+    "101": {
+      ".gitlab-ci.yml": "stages:\n  - build\n  - test\ncheckmarx_sast:\n  stage: test\n  script:\n    - cx scan create --project-name fintech/payments-api\n"
+    },
+    "102": {
+      ".gitlab-ci.yml": "stages:\n  - build\n  - test\nunit_tests:\n  stage: test\n  script:\n    - npm test\n"
+    },
+    "103": {
+      ".gitlab-ci.yml": "stages:\n  - test\nsast_checkmarx:\n  stage: test\n  script:\n    - cx scan create --project-name fintech/legacy-ledger\n"
+    }
+  },
+  "pipelines": {
+    "101": [{"id": 5001, "status": "success", "ref": "main", "created_at": "2026-12-18T10:00:00Z"}],
+    "102": [{"id": 5002, "status": "success", "ref": "main", "created_at": "2026-12-19T12:00:00Z"}],
+    "103": [{"id": 5003, "status": "failed", "ref": "master", "created_at": "2026-11-01T08:00:00Z"}]
+  },
+  "jobs": {
+    "5001": [{"id": 901, "name": "checkmarx_sast", "status": "success"}],
+    "5002": [{"id": 902, "name": "unit_tests", "status": "success"}],
+    "5003": [{"id": 903, "name": "sast_checkmarx", "status": "failed"}]
+  }
+}
